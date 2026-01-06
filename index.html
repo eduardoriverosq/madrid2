@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Longevity Summit Madrid 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 900: '#020c1b', 800: '#0a192f', 700: '#112240' },
+                        teal: { 400: '#64ffda', },
+                        gold: { 500: '#c5a059', 600: '#b08d48' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        header: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'pop-up': 'popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        popUp: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #c5a059 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* SPEAKER CSS UPDATED FOR CIRCLES */
+        .speaker-card { transition: all 0.3s ease; }
+        
+        .speaker-img { 
+            filter: grayscale(100%); 
+            transition: all 0.5s ease; 
+            border: 4px solid transparent; 
+        }
+        .speaker-card:hover .speaker-img { 
+            filter: grayscale(0%); 
+            border-color: #64ffda; 
+            transform: scale(1.05);
+        }
+
+        .tour-card { transition: all 0.5s ease; }
+        .tour-card:hover { transform: translateY(-10px); }
+        .tour-content { transform: translateY(0); transition: all 0.5s ease; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .gallery-slide { transition: transform 0.3s ease; }
+        .gallery-slide:hover { transform: scale(1.02); }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll { display: flex; width: max-content; animation: scroll 30s linear infinite; }
+        .animate-scroll:hover { animation-play-state: paused; }
+
+        #register-modal {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-slate-300 antialiased">
+
+    <div id="register-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-navy-900/80 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-navy-800 border-2 border-gold-500 p-8 rounded-lg shadow-2xl max-w-md w-full relative mx-4 animate-pop-up">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center">
+                <p class="text-teal-400 uppercase tracking-widest text-xs font-bold mb-2">Limited Availability</p>
+                <h3 class="text-2xl font-header font-bold text-white mb-4">Secure Your Spot for 2026</h3>
+                <p class="text-slate-300 mb-8 text-sm leading-relaxed">
+                    Early Bird tickets are selling fast. Join the world's leading minds in longevity at the Palacio de Cibeles.
+                </p>
+                <div class="flex flex-col gap-3">
+                    <a href="#tickets" onclick="closeModal()" class="bg-gold-500 text-navy-900 font-bold py-3 px-6 rounded hover:bg-white transition uppercase tracking-widest text-sm shadow-lg">
+                        Get Tickets Now
+                    </a>
+                    <button onclick="closeModal()" class="text-slate-500 text-xs hover:text-slate-300 underline mt-2">Maybe later</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-navy-900/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-header font-bold text-white tracking-widest">
+                LONGEVITY<span class="text-gold-500">.MADRID</span>
+            </div>
+            <div class="hidden lg:flex space-x-5 text-[10px] xl:text-xs uppercase tracking-widest font-medium items-center">
+                <a href="#about" class="hover:text-gold-500 transition">About</a>
+                <a href="#speakers" class="hover:text-gold-500 transition">Faculty</a>
+                <a href="#agenda" class="hover:text-gold-500 transition">Agenda</a>
+                <a href="#tours" class="hover:text-gold-500 transition text-gold-500">Tours</a>
+                <a href="#startups" class="hover:text-teal-400 transition text-teal-400">Startups</a>
+                <a href="#sponsors" class="hover:text-gold-500 transition">Partners</a>
+                <a href="#press" class="hover:text-white transition">Press</a>
+                <a href="#tickets" class="text-white border border-white px-4 py-2 hover:bg-white hover:text-navy-900 transition font-bold">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        
+        <img src="https://images.unsplash.com/photo-1562585295-07570f296410?q=80&w=1974&auto=format&fit=crop" 
+             alt="Palacio de Cibeles" 
+             class="absolute inset-0 w-full h-full object-cover z-0">
+        
+        <div class="absolute inset-0 bg-navy-900/50 z-0"></div>
+        
+        <div class="relative z-10 max-w-5xl animate-fade-in">
+            <p class="text-teal-400 uppercase tracking-[0.3em] mb-4 text-sm font-semibold shadow-black drop-shadow-md">The Future of Human Health</p>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                International <br>
+                <span class="text-gradient drop-shadow-md">Longevity Summit</span> <br>
+                Madrid 2026
+            </h1>
+            <p class="text-xl text-slate-100 max-w-2xl mx-auto mb-10 font-light drop-shadow-md">
+                Uniting global leaders in genetics, biotechnology, and policy to redefine the boundaries of human lifespan.
+            </p>
+            <div class="flex justify-center gap-6 mb-12 text-white font-header drop-shadow-md">
+                <div class="text-center"><span class="block text-3xl font-bold">365</span><span class="text-xs uppercase text-slate-200">Days</span></div>
+                <div class="text-center"><span class="block text-3xl font-bold">12</span><span class="text-xs uppercase text-slate-200">Hours</span></div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#tickets" class="bg-gold-500 text-navy-900 px-8 py-4 font-bold tracking-wider hover:bg-white transition uppercase shadow-lg">Reserve Seat</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-navy-900 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl font-header font-bold text-white mb-6">Redefining the <span class="text-gold-500">Biological Horizon</span></h2>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    Madrid 2026 isn't just a conference; it's a global convergence of scientific rigor and visionary thinking. We bring the longevity conversation to Southern Europe.
+                </p>
+                <ul class="space-y-4 text-slate-300">
+                    <li class="flex items-center gap-3"><i class="fas fa-dna text-teal-400"></i> Advanced Genomics</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-brain text-teal-400"></i> Cognitive Preservation</li>
+                </ul>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-teal-400/20 rounded-lg blur-lg"></div>
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2070&auto=format&fit=crop" class="relative rounded-lg shadow-2xl border border-white/10 grayscale hover:grayscale-0 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-navy-800 border-b border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-header font-bold text-white">Previous <span class="text-teal-400">Summits</span></h2>
+                <p class="text-slate-400 mt-2">Highlights from Dublin, London, and Singapore.</p>
+            </div>
+            <div class="relative group">
+                <button onclick="slideGallery(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-navy-900/80 hover:bg-gold-500 text-gold-500 hover:text-navy-900 w-12 h-12 flex items-center justify-center rounded-full border border-gold-500 transition-all duration-300 -ml-4 md:-ml-8 shadow-lg cursor-pointer">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div id="gallery-scroll-container" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth py-4">
+                    <div class="min-w-[300px] md:min-w-[400px] h-64 relative rounded-lg overflow-hidden gallery-slide border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy-900 to-transparent">
+                            <span class="text-white font-bold block">Main Stage</span>
+                            <span class="text-gold-500 text-xs uppercase">London 2024</span>
+                        </div>
+                    </div>
+                    <div class="min-w-[300px] md:min-w-[400px] h-64 relative rounded-lg overflow-hidden gallery-slide border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy-900 to-transparent">
+                            <span class="text-white font-bold block">Networking Hall</span>
+                            <span class="text-gold-500 text-xs uppercase">Dublin 2023</span>
+                        </div>
+                    </div>
+                    <div class="min-w-[300px] md:min-w-[400px] h-64 relative rounded-lg overflow-hidden gallery-slide border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d43a716668d?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy-900 to-transparent">
+                            <span class="text-white font-bold block">Tech Panel</span>
+                            <span class="text-gold-500 text-xs uppercase">Singapore 2022</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="slideGallery(1)" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-navy-900/80 hover:bg-gold-500 text-gold-500 hover:text-navy-900 w-12 h-12 flex items-center justify-center rounded-full border border-gold-500 transition-all duration-300 -mr-4 md:-mr-8 shadow-lg cursor-pointer">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="speakers" class="py-24 bg-navy-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-header font-bold text-white">World-Class <span class="text-teal-400">Faculty</span></h2>
+                <p class="text-slate-400 mt-4">The most influential minds in longevity and rejuvenation biotechnology.</p>
+                <div class="mt-10 animate-pulse">
+                    <span class="inline-block border-b border-gold-500 pb-2 text-xl md:text-2xl font-header font-medium text-gold-500 tracking-[0.3em] uppercase shadow-lg">
+                        Speakers 2026 Soon
+                    </span>
+                </div>
+            </div>
+
+            <div id="speakers-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 text-center">
+                
+                <div class="speaker-card group relative">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" class="speaker-img w-40 h-40 rounded-full mx-auto object-cover mb-6 bg-navy-800">
+                    <h3 class="text-lg text-white font-bold">David Sinclair, PhD</h3>
+                    <p class="text-teal-400 text-xs uppercase tracking-wider mb-2">Harvard Medical School</p>
+                </div>
+
+                <div class="speaker-card group relative">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1000&auto=format&fit=crop" class="speaker-img w-40 h-40 rounded-full mx-auto object-cover mb-6 bg-navy-800">
+                    <h3 class="text-lg text-white font-bold">Dr. Peter Attia</h3>
+                    <p class="text-teal-400 text-xs uppercase tracking-wider mb-2">Founder, Early Medical</p>
+                </div>
+
+                <div class="speaker-card group relative">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop" class="speaker-img w-40 h-40 rounded-full mx-auto object-cover mb-6 bg-navy-800">
+                    <h3 class="text-lg text-white font-bold">Maria Blasco, PhD</h3>
+                    <p class="text-teal-400 text-xs uppercase tracking-wider mb-2">Director, CNIO Spain</p>
+                </div>
+
+                <div class="speaker-card group relative">
+                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1000&auto=format&fit=crop" class="speaker-img w-40 h-40 rounded-full mx-auto object-cover mb-6 bg-navy-800">
+                    <h3 class="text-lg text-white font-bold">Aubrey de Grey</h3>
+                    <p class="text-teal-400 text-xs uppercase tracking-wider mb-2">LEV Foundation</p>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mt-12 pb-8" id="load-more-container">
+                <button onclick="loadAllSpeakers()" class="group relative px-8 py-4 bg-transparent overflow-hidden border-2 border-gold-500 text-gold-500 font-bold uppercase tracking-widest hover:bg-gold-500 hover:text-navy-900 transition-all duration-300 shadow-[0_0_20px_rgba(197,160,89,0.2)] hover:shadow-[0_0_40px_rgba(197,160,89,0.6)] cursor-pointer">
+                    <span class="relative z-10 flex items-center gap-3">View Full Speaker Lineup (40+)<i class="fas fa-plus group-hover:rotate-90 transition-transform"></i></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="committee" class="py-24 bg-navy-800 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-24">
+                <h2 class="text-3xl font-header font-bold text-white mb-10 text-center">Scientific <span class="text-teal-400">Committee</span></h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-teal-400/50 transition duration-300"><h4 class="text-white font-bold text-sm">Dr. A. Smith</h4><p class="text-teal-400 text-[10px] uppercase tracking-widest mt-1">Chair</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-teal-400/50 transition duration-300"><h4 class="text-white font-bold text-sm">Dr. B. Jones</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Genetics</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-teal-400/50 transition duration-300"><h4 class="text-white font-bold text-sm">Dr. C. Wu</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Biotech</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-teal-400/50 transition duration-300"><h4 class="text-white font-bold text-sm">Dr. D. Patel</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Neuro</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-teal-400/50 transition duration-300"><h4 class="text-white font-bold text-sm">Dr. E. Garcia</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Oncology</p></div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-header font-bold text-white mb-10 text-center">Organizing <span class="text-gold-500">Committee</span></h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-gold-500/50 transition duration-300"><h4 class="text-white font-bold text-sm">Carlos M.</h4><p class="text-gold-500 text-[10px] uppercase tracking-widest mt-1">Director</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-gold-500/50 transition duration-300"><h4 class="text-white font-bold text-sm">Sarah L.</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Logistics</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-gold-500/50 transition duration-300"><h4 class="text-white font-bold text-sm">Mike R.</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Partners</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-gold-500/50 transition duration-300"><h4 class="text-white font-bold text-sm">Ana P.</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Marketing</p></div>
+                    <div class="bg-navy-900 p-4 border border-white/5 hover:border-gold-500/50 transition duration-300"><h4 class="text-white font-bold text-sm">David K.</h4><p class="text-slate-500 text-[10px] uppercase tracking-widest mt-1">Finance</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agenda" class="py-24 bg-navy-900 border-b border-white/5">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-header font-bold text-white mb-12 text-center">Summit <span class="text-gold-500">Timeline</span></h2>
+            <div class="border-l-2 border-white/10 ml-4 space-y-12">
+                <div class="relative pl-8">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-teal-400 shadow-[0_0_15px_rgba(100,255,218,0.5)]"></div>
+                    <span class="text-teal-400 font-mono text-sm uppercase tracking-wide">29-30 October</span>
+                    <h3 class="text-xl text-white font-bold mt-1">Tours & Cultural Visits</h3>
+                    <p class="text-slate-500 text-sm mt-1">Exclusive access to Madrid's scientific and royal landmarks.</p>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-navy-800 border-2 border-gold-500"></div>
+                    <span class="text-gold-500 font-mono text-sm uppercase tracking-wide">1-2 November</span>
+                    <h3 class="text-xl text-white font-bold mt-1">Main Conference</h3>
+                    <p class="text-slate-400 mt-2 text-sm italic border-l border-gold-500/30 pl-3">Featuring: Investment Panel & Startup Showcase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tours" class="py-24 bg-navy-800 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-3xl font-header font-bold text-white">Exclusive <span class="text-gold-500">Experiences</span></h2>
+                    <p class="text-slate-400 mt-4 max-w-xl">Join us on October 29-30 for curated visits to the intersection of history and futuristic science in Madrid.</p>
+                </div>
+                <a href="#tickets" class="hidden md:block text-gold-500 border-b border-gold-500 pb-1 hover:text-white hover:border-white transition mt-4 md:mt-0">Book Experience Access <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="tour-card relative group rounded-lg overflow-hidden h-[400px] border border-white/5 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full tour-content">
+                        <span class="bg-gold-500 text-navy-900 text-[10px] font-bold px-2 py-1 uppercase tracking-widest rounded mb-3 inline-block">Cultural</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Royal Palace Private Tour</h3>
+                        <p class="text-slate-300 text-sm line-clamp-3 mb-4 group-hover:line-clamp-none transition-all">An exclusive evening tour of the Royal Palace of Madrid.</p>
+                        <span class="text-teal-400 text-sm font-semibold group-hover:underline">View Details</span>
+                    </div>
+                </div>
+                <div class="tour-card relative group rounded-lg overflow-hidden h-[400px] border border-white/5 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full tour-content">
+                        <span class="bg-teal-400 text-navy-900 text-[10px] font-bold px-2 py-1 uppercase tracking-widest rounded mb-3 inline-block">Scientific</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">CNIO Lab Visit</h3>
+                        <p class="text-slate-300 text-sm line-clamp-3 mb-4 group-hover:line-clamp-none transition-all">Guided walkthrough of the Spanish National Cancer Research Centre.</p>
+                        <span class="text-teal-400 text-sm font-semibold group-hover:underline">View Details</span>
+                    </div>
+                </div>
+                <div class="tour-card relative group rounded-lg overflow-hidden h-[400px] border border-white/5 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full tour-content">
+                        <span class="bg-white text-navy-900 text-[10px] font-bold px-2 py-1 uppercase tracking-widest rounded mb-3 inline-block">Networking</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Gala Dinner & Winery</h3>
+                        <p class="text-slate-300 text-sm line-clamp-3 mb-4 group-hover:line-clamp-none transition-all">A journey to a historic winery outside Madrid.</p>
+                        <span class="text-teal-400 text-sm font-semibold group-hover:underline">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="startups" class="relative py-32 bg-navy-900 border-b border-white/5 overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-teal-400/10 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <span class="inline-block py-1 px-3 border border-teal-400 text-teal-400 text-xs font-bold uppercase tracking-[0.2em] mb-6 rounded-full">Startup Program 2026</span>
+            <h2 class="text-5xl md:text-7xl font-header font-bold text-white mb-6 leading-tight">
+                The Global <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-white">Startup Call</span>
+            </h2>
+            <p class="text-slate-300 text-xl md:text-2xl max-w-2xl mx-auto mb-12 font-light">
+                Are you redefining human longevity? Join 50+ selected startups in Madrid. Pitch to top-tier VCs and showcase your breakthrough to the world.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="#press" class="group relative px-10 py-5 bg-white text-navy-900 font-bold text-lg uppercase tracking-widest hover:bg-teal-400 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_50px_rgba(100,255,218,0.6)]">
+                    Apply to Showcase
+                    <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-white border-b border-transparent hover:border-white transition uppercase text-sm font-bold tracking-widest pb-1">
+                    Download Pitch Deck
+                </a>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 opacity-40 grayscale mix-blend-screen">
+               <span class="text-2xl font-bold font-header">TechCrunch</span>
+               <span class="text-2xl font-bold font-header">WIRED</span>
+               <span class="text-2xl font-bold font-header">Forbes</span>
+               <span class="text-2xl font-bold font-header">Bloomberg</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="tickets" class="py-24 bg-navy-900 relative border-t border-gold-500/30">
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-header font-bold text-white mb-6">
+                    <span class="text-gold-500">1.</span> Program: <span class="text-gold-500">Tickets</span>
+                </h2>
+                <div class="space-y-4">
+                    <p class="text-xl md:text-3xl text-white font-header font-bold leading-tight">International Longevity Summit: September 30 & October 1, 2026</p>
+                    <p class="text-lg md:text-2xl text-white font-header font-bold">UNESCO World Heritage Tours: September 28-29, 2026</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto shadow-2xl rounded-lg border border-white/10">
+                <div class="bg-navy-800 py-3 px-6 text-center border-b border-white/10">
+                    <h3 class="text-2xl font-header font-bold text-white tracking-widest uppercase shadow-black drop-shadow-md">Ticket Pricing</h3>
+                </div>
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead>
+                        <tr class="bg-navy-700 text-white text-center font-header text-sm md:text-base uppercase tracking-wider">
+                            <th class="p-4 border border-white/20 w-1/3 text-left pl-6">Tickets</th>
+                            <th class="p-4 border border-white/20 bg-gold-500/10 text-gold-500">Early Bird <br><span class="text-xs normal-case opacity-80">(until April 1)</span></th>
+                            <th class="p-4 border border-white/20">Standard Rate <br><span class="text-xs normal-case opacity-80">(until Sep. 28)</span></th>
+                            <th class="p-4 border border-white/20">Full Rate <br><span class="text-xs normal-case opacity-80">(until Sep. 28)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-300 font-medium bg-navy-800/80">
+                        <tr class="hover:bg-white/5 transition duration-300">
+                            <td class="p-6 border border-white/10 text-white font-bold text-lg">September 30 & October 1: Conferences</td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-gold-500 mb-2">199 €</span><button class="bg-gold-500 text-navy-900 text-xs font-bold px-4 py-2 rounded hover:bg-white transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-white mb-2">249 €</span><button class="border border-white text-white text-xs font-bold px-4 py-2 rounded hover:bg-white hover:text-navy-900 transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-slate-400 mb-2">299 €</span><button class="bg-navy-900 text-slate-400 border border-slate-600 text-xs font-bold px-4 py-2 rounded hover:bg-slate-700 transition uppercase">Buy Now</button></td>
+                        </tr>
+                         <tr class="hover:bg-white/5 transition duration-300">
+                            <td class="p-6 border border-white/10"><span class="text-teal-400 font-bold block mb-1">September 28:</span> Ávila, Segovia, el Escorial</td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-gold-500 mb-2">99 €</span><button class="bg-gold-500 text-navy-900 text-xs font-bold px-4 py-2 rounded hover:bg-white transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-white mb-2">129 €</span><button class="border border-white text-white text-xs font-bold px-4 py-2 rounded hover:bg-white hover:text-navy-900 transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-slate-400 mb-2">149 €</span><button class="bg-navy-900 text-slate-400 border border-slate-600 text-xs font-bold px-4 py-2 rounded hover:bg-slate-700 transition uppercase">Buy Now</button></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition duration-300">
+                            <td class="p-6 border border-white/10"><span class="text-teal-400 font-bold block mb-1">September 29:</span> Alcalá de Henares, Aranjuez y Toledo</td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-gold-500 mb-2">99 €</span><button class="bg-gold-500 text-navy-900 text-xs font-bold px-4 py-2 rounded hover:bg-white transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-white mb-2">129 €</span><button class="border border-white text-white text-xs font-bold px-4 py-2 rounded hover:bg-white hover:text-navy-900 transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-slate-400 mb-2">149 €</span><button class="bg-navy-900 text-slate-400 border border-slate-600 text-xs font-bold px-4 py-2 rounded hover:bg-slate-700 transition uppercase">Buy Now</button></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition duration-300 bg-navy-900/40">
+                            <td class="p-6 border border-white/10 font-bold text-slate-200"><i class="fas fa-laptop text-teal-400 mr-2"></i> Online Virtual Conferences</td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-gold-500 mb-2">19 €</span><button class="bg-gold-500 text-navy-900 text-xs font-bold px-4 py-2 rounded hover:bg-white transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-white mb-2">29 €</span><button class="border border-white text-white text-xs font-bold px-4 py-2 rounded hover:bg-white hover:text-navy-900 transition uppercase">Buy Now</button></td>
+                            <td class="p-6 border border-white/10 text-center"><span class="block text-2xl font-bold text-slate-400 mb-2">39 €</span><button class="bg-navy-900 text-slate-400 border border-slate-600 text-xs font-bold px-4 py-2 rounded hover:bg-slate-700 transition uppercase">Buy Now</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center text-slate-500 mt-6 text-sm italic">Secure payment processing via PayPal. After payment, you will receive a confirmation code.</p>
+        </div>
+    </section>
+
+    <section id="sponsors" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-full mx-auto text-center">
+            <div class="mb-24 px-6">
+                <p class="text-gold-600 uppercase tracking-[0.3em] text-sm font-bold mb-8">Platinum Partners</p>
+                <div class="flex flex-wrap justify-center gap-16 items-center">
+                    <div class="opacity-80 hover:opacity-100 transition grayscale hover:grayscale-0 cursor-pointer"><h3 class="text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tighter">BIO<span class="text-teal-500">GENESIS</span></h3></div>
+                    <div class="opacity-80 hover:opacity-100 transition grayscale hover:grayscale-0 cursor-pointer"><h3 class="text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tighter">NEXUS<span class="text-gold-600">LABS</span></h3></div>
+                </div>
+            </div>
+            <div class="mb-24 relative">
+                <p class="text-navy-900 uppercase tracking-[0.2em] text-xs font-bold mb-10 opacity-60">Gold Sponsors</p>
+                <div class="relative w-full overflow-hidden">
+                    <div class="flex animate-scroll gap-16 items-center w-max px-6">
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">LongevityFund</h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">CRISPR<span class="font-light">Tx</span></h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">DeepMind</h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">Novartis</h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">AltosLabs</h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">Calico</h4>
+                        <h4 class="text-3xl font-bold text-slate-300 whitespace-nowrap">LongevityFund</h4>
+                    </div>
+                </div>
+                <div class="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-white to-transparent z-10"></div>
+                <div class="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-white to-transparent z-10"></div>
+            </div>
+            <div class="mb-24 px-6 max-w-6xl mx-auto">
+                <p class="text-slate-400 uppercase tracking-[0.2em] text-xs font-bold mb-12 opacity-70">Silver Sponsors</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 items-center opacity-70">
+                    <div class="hover:opacity-100 transition duration-300 cursor-pointer"><h5 class="text-xl font-bold text-navy-900">Therage</h5></div>
+                    <div class="hover:opacity-100 transition duration-300 cursor-pointer"><h5 class="text-xl font-bold text-navy-900">Life<span class="text-teal-500">Span</span></h5></div>
+                    <div class="hover:opacity-100 transition duration-300 cursor-pointer"><h5 class="text-xl font-bold text-navy-900">Human<span class="text-gold-600">OS</span></h5></div>
+                    <div class="hover:opacity-100 transition duration-300 cursor-pointer"><h5 class="text-xl font-bold text-navy-900">Apollo<span class="font-light">Neuro</span></h5></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="press" class="py-24 bg-navy-800 border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-header font-bold text-white mb-6">Press & <span class="text-teal-400">Media</span></h2>
+            <p class="text-slate-400 mb-12 max-w-2xl mx-auto">
+                Access official press releases, high-resolution assets, and accreditation forms for the 2026 Summit.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-navy-900 p-8 border border-white/10 rounded-lg text-left">
+                    <h4 class="text-xl text-white font-bold mb-2">Media Accreditation</h4>
+                    <p class="text-slate-500 text-sm mb-6">Apply for press passes to cover the event on-site.</p>
+                    <a href="#" class="text-gold-500 text-sm font-bold uppercase tracking-widest hover:text-white transition">Apply Now <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+                <div class="bg-navy-900 p-8 border border-white/10 rounded-lg text-left">
+                    <h4 class="text-xl text-white font-bold mb-2">Brand Assets</h4>
+                    <p class="text-slate-500 text-sm mb-6">Download logos, speaker bios, and event photos.</p>
+                    <a href="#" class="text-teal-400 text-sm font-bold uppercase tracking-widest hover:text-white transition">Download Kit <i class="fas fa-download ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy-900 border-t border-white/10 pt-16 pb-8 text-center text-slate-500">
+        <p>© 2026 International Longevity Summit Madrid.</p>
+    </footer>
+
+    <script>
+        // LOGIC FOR POP-UP MODAL
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const modal = document.getElementById('register-modal');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                }, 10);
+            }, 3000);
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 3000);
+        }
+
+        // LOGIC FOR GALLERY SLIDER
+        function slideGallery(direction) {
+            const container = document.getElementById('gallery-scroll-container');
+            const scrollAmount = 350;
+            container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // LOGIC FOR SPEAKERS LOAD MORE (UPDATED FOR CIRCLES)
+        function loadAllSpeakers() {
+            const grid = document.getElementById('speakers-grid');
+            const btnContainer = document.getElementById('load-more-container');
+            const newSpeakersCount = 4;
+            let htmlContent = '';
+            const stockImages = [
+                "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1000&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000&auto=format&fit=crop"
+            ];
+            for (let i = 0; i < newSpeakersCount; i++) {
+                const randomImg = stockImages[i % stockImages.length];
+                // Updated template for circular speakers
+                htmlContent += `
+                <div class="speaker-card group relative text-center animate-fade-in">
+                    <img src="${randomImg}" class="speaker-img w-40 h-40 rounded-full mx-auto object-cover mb-6 bg-navy-800">
+                    <h3 class="text-lg text-white font-bold">New Speaker ${i+1}</h3>
+                    <p class="text-teal-400 text-xs uppercase tracking-wider mb-2">Institute of Aging</p>
+                </div>
+                `;
+            }
+            grid.insertAdjacentHTML('beforeend', htmlContent);
+            btnContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
